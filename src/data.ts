@@ -213,5 +213,5 @@ export const background = [
   { label: "Education", bold: "Bachelor of Science in Information Technology.", text: " University of Cebu Lapu-Lapu and Mandaue. Expected graduation: 2029." },
   { label: "Experience", bold: "Academic projects, 2026.", text: " Built QuickCart, StayVia, a warranty monitoring system, and Trendora, working with REST APIs, SQL databases, authentication, and cloud deployment. Now improving my Docker, CI/CD, and cloud skills." },
   { label: "Achievements and activities", bold: "99 LeetCode problems solved,", text: " mostly in Java and C#, to practice coding and problem solving.", link: { href: profile.leetcode, text: "View profile ↗" } },
-  { label: "Applied skills", bold: "MVC, Layered architecture, debugging, and data structures and algorithms,", text: " used across my academic projects." },
+  { label: "Applied skills", bold: "MVC, Layered architecture, debugging, rate-limmiting, API Versioning, scalability, and data structures and algorithms,", text: " used across my academic projects." },
 ];
