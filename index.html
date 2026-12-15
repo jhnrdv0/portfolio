@@ -2,13 +2,19 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <!-- <link rel="icon" type="image/svg+xml" href="/favicon.svg" /> -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Jhonard Aguilar - Software Developer</title>
-    <meta
-      name="description"
-      content="Jhonard Aguilar's personal portfolio showcasing projects, skills, and experience."
-    />
+    <title>Jhonard Aguilar | Aspiring Software Engineer</title>
+    <meta name="description" content="Online portfolio and resume of Jhonard Aguilar, an Information Technology student in Cebu." />
+    <script>
+      (function () {
+        var t = "light";
+        try { if (localStorage.getItem("theme") === "dark") t = "dark"; } catch (e) {}
+        document.documentElement.setAttribute("data-theme", t);
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" />
   </head>
   <body>
     <div id="root"></div>

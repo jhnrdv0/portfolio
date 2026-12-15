@@ -1,83 +1,68 @@
 import { useState } from "react";
-import { Menu, X, ArrowUpRight } from "lucide-react";
+import { profile, sections } from "../data";
+import { useTheme } from "../hooks/useTheme";
+import { ThemeIcon } from "./Icon";
+import { LinkBtn, cx } from "./ui";
 
-const navigation = [
-    { name: "Home", href: "/" },
-    { name: "About", href: "/" },
-    { name: "Projects", href: "/" },
-    { name: "Experience", href: "/" },
-]
+const iconBtn =
+  "inline-flex size-9 cursor-pointer items-center justify-center rounded-[5px] border border-line bg-transparent text-fg hover:border-fg";
 
-function Navbar() {
-    const [isOpen, setIsOpen] = useState(false);
+export function Nav() {
+  const [open, setOpen] = useState(false);
+  const { theme, toggle } = useTheme();
 
-    return (
-        <header className="sticky top-0 z-50 border-b border-gray-300 bg-white">
-            <nav className="mx-auto flex h-18 max-w-7xl items-center justify-between px-6 md:px-10">
-                <a href="/" className="text-xl font-black tracking-tight text-[#383838]">plchldr</a>
+  return (
+    <header
+      id="top"
+      className="sticky top-0 z-50 flex h-14 items-center gap-7 border-b border-line bg-bg/90 px-5 backdrop-blur-[10px] max-sm:gap-3 max-sm:px-3.5"
+    >
+      <a className="flex items-center gap-2.5 whitespace-nowrap text-sm font-semibold" href="#top" aria-label={`${profile.name}, home`}>
+        {profile.name}
+      </a>
 
-                {/* Desktop Navigation */}
-                <div className="hidden items-center gap-8 md:flex">
-                    {navigation.map(nav => (
-                        <a
-                            key={nav.name}
-                            href={nav.href}
-                            className="text-sm font-medium text-[#666] transition-colors hover:text-[#1342FF]"
-                        >
-                            {nav.name}
-                        </a>
-                    ))}
-                </div>
+      <nav
+        aria-label="Primary"
+        onClick={() => setOpen(false)}
+        className={cx(
+          "flex gap-5.5 text-[13.5px] text-muted",
+          open
+            ? "max-md:absolute max-md:inset-x-0 max-md:top-14 max-md:flex-col max-md:gap-0 max-md:border-b max-md:border-line max-md:bg-bg max-md:px-5 max-md:pb-3 max-md:pt-1.5"
+            : "max-md:hidden",
+        )}
+      >
+        {sections.map((s) => (
+          <a key={s.id} href={`#${s.id}`} className="hover:text-fg max-md:py-2.5">
+            {s.label}
+          </a>
+        ))}
+      </nav>
 
-                {/* Contact */}
-                <a
-                    href="/contact"
-                    className="hidden items-center gap-2 bg-[#383838] px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#1342FF] md:flex"
-                >
-                    Let's talk
-                    <ArrowUpRight size={15} />
-                </a>
-
-                {/* Mobile Toggle */}
-                <button
-                    type="button"
-                    onClick={() => setIsOpen(!isOpen)}
-                    aria-label={isOpen ? "Close menu" : "Open menu"}
-                    aria-expanded={isOpen}
-                    className="p-2 text-[#383838] md:hidden"
-                >
-                    {isOpen ? <X size={22} /> : <Menu size={22} />}
-                </button>
-            </nav>
-
-            {/* Mobile Navigation */}
-            {isOpen && (
-                <div className="absolute left-0 top-full z-50 w-full border-t border-gray-300 bg-white px-6 py-5 shadow-lg md:hidden">
-                    <div className="flex flex-col gap-5">
-                        {navigation.map((item) => (
-                            <a
-                                key={item.name}
-                                href={item.href}
-                                onClick={() => setIsOpen(false)}
-                                className="text-sm font-medium text-[#666] hover:text-[#1342FF]"
-                            >
-                                {item.name}
-                            </a>
-                        ))}
-
-                        <a
-                            href="/contact"
-                            onClick={() => setIsOpen(false)}
-                            className="flex items-center justify-center gap-2 bg-[#383838] px-4 py-3 text-sm font-medium text-white"
-                        >
-                            Let's talk
-                            <ArrowUpRight size={16} />
-                        </a>
-                    </div>
-                </div>
-            )}
-        </header>
-    );
+      <div className="ml-auto flex items-center gap-2.5">
+        <button
+          type="button"
+          className={iconBtn}
+          onClick={toggle}
+          aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+          title={theme === "dark" ? "Light mode" : "Dark mode"}
+        >
+          <ThemeIcon theme={theme} />
+        </button>
+        <LinkBtn href={profile.resume} external variant="ghost" className="max-md:hidden">
+          Download Resume
+        </LinkBtn>
+        <LinkBtn href="#contact">Contact</LinkBtn>
+        <button
+          type="button"
+          className={cx(iconBtn, "md:hidden")}
+          aria-label="Menu"
+          aria-expanded={open}
+          onClick={() => setOpen((o) => !o)}
+        >
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6">
+            <path d="M2 4.5h12M2 11.5h12" />
+          </svg>
+        </button>
+      </div>
+    </header>
+  );
 }
-
-export default Navbar
