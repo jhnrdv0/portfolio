@@ -3,7 +3,7 @@ import type { IconName } from "./icons";
 export const profile = {
   name: "Jhonard Aguilar",
   title: "Aspiring Software Engineer",
-  location: "Danao City, Cebu",
+  location: "Maslog Danao City, Cebu",
   email: "jhonardaguilar010@gmail.com",
   github: "https://github.com/jhnrdv0",
   leetcode: "https://leetcode.com/u/jhnrd",

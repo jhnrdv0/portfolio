@@ -36,7 +36,7 @@ export function LinkBtn({
     <a
       href={href}
       className={btnClass(rest)}
-      {...(external ? { target: "_blank", rel: "noopener" } : {})}
+      {...(external ? { target: "download", rel: "noopener" } : {})}
     >
       {children}
     </a>
