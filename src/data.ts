@@ -203,8 +203,8 @@ export const projects: Project[] = [
       "My contribution: built the product grid from mock data, the category and price filters, and detail pages that load from the query string.",
       "Split the interface into reusable JavaScript components.",
     ],
-    link: profile.github,
-    activeLink: "",
+    link: "https://github.com/jhnrdv0/trendora",
+    activeLink: "https://trendora.wmsys.online/",
     viz: "shop",
   },
 ];
