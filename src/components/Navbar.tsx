@@ -16,7 +16,7 @@ export function Nav() {
       id="top"
       className="sticky top-0 z-50 flex h-14 items-center gap-7 border-b border-line bg-bg/90 px-5 backdrop-blur-[10px] max-sm:gap-3 max-sm:px-3.5"
     >
-      <a className="flex items-center gap-2.5 whitespace-nowrap text-sm font-semibold" href="#top" aria-label={`${profile.name}, home`}>
+      <a className="flex items-center gap-2.5 whitespace-nowrap text-sm font-semibold" href="#home" aria-label={`${profile.name}, home`}>
         {profile.name}
       </a>
 

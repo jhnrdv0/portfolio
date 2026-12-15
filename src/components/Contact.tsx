@@ -29,13 +29,13 @@ export function Contact() {
   return (
     <section
       id="contact"
-      className="scroll-mt-14 border-t border-line px-8 pb-[90px] pt-[84px] max-sm:px-5 max-sm:pb-16 max-sm:pt-[60px]"
+      className="scroll-mt-14 border-t border-line px-8 pb-22.5 pt-21 max-sm:px-5 max-sm:pb-16 max-sm:pt-15"
     >
       <h2 className="text-[clamp(1.7rem,3vw,2.2rem)] font-medium tracking-[-.02em]">Ready to build together?</h2>
       <p className="mt-3 max-w-[34em] text-muted [&_b]:font-medium [&_b]:text-fg">
         <b>I'm looking for a Software Engineering Associate role in Cebu.</b> Send me a message and I'll reply.
       </p>
-      <div className="mt-[30px] flex flex-wrap gap-2.5">
+      <div className="mt-7.5 flex flex-wrap gap-2.5">
         <LinkBtn href={`mailto:${profile.email}`} large>
           Email me <Arrow />
         </LinkBtn>
@@ -46,7 +46,7 @@ export function Contact() {
           Download Resume
         </LinkBtn>
       </div>
-      <div ref={mail} className="mt-[18px] select-all break-words font-mono text-[13px] leading-[1.4] text-muted">
+      <div ref={mail} className="mt-4.5 select-all wrap-break-word font-mono text-[13px] leading-[1.4] text-muted">
         {profile.email}
       </div>
     </section>

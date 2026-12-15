@@ -1,4 +1,5 @@
 import type { IconName } from "./icons";
+import antigravityLogo from "./assets/antigravity.png";
 
 export const profile = {
   name: "Jhonard Aguilar",
@@ -70,6 +71,7 @@ export interface Tile {
   icon?: IconName;
   badge?: string; // letter tile for brands without an icon
   small?: boolean;
+  image?: string;
   exploring?: boolean; // shows a dot: something I am improving right now
 }
 
@@ -129,16 +131,17 @@ export const skillGroups: { title: string; tiles: Tile[] }[] = [
       { label: "Claude", icon: "claude" },
       { label: "OpenAI", icon: "openai" },
       { label: "DeepSeek", icon: "deepseek" },
-      { label: "Antigravity", badge: "AG", small: true },
-    ],
+      { label: "Antigravity", image: antigravityLogo },
+    ],  
   },
 ];
 
 export const professionalSkills = ["Problem solving", "Debugging", "Team collaboration"];
 
-export type VizKind = "stack" | "roles" | "chart" | "shop";
+export type VizKind = "stack" | "roles" | "chart" | "game";
 
 export interface Project {
+  id: string,
   kind: string;
   name: string;
   summary: string;
@@ -146,12 +149,13 @@ export interface Project {
   contribution: string[];
   link: string;
   activeLink: string,
+  logo: "cart" | "hotel" | "warranty" | "leaf";
   viz: VizKind;
 }
 
-// Replace each `link` with the project's own repository or live URL.
 export const projects: Project[] = [
   {
+    id: "qc",
     kind: "E-commerce · Team project · 2026",
     name: "QuickCart.",
     summary:
@@ -163,9 +167,11 @@ export const projects: Project[] = [
     ],
     link: "https://github.com/jhnrdv0/quick-cart",
     activeLink: "https://quick-cart.wmsys.online/",
+    logo: "cart",
     viz: "stack",
   },
   {
+    id: "stayvia",
     kind: "Hotel operations · 2026",
     name: "StayVia.",
     summary:
@@ -177,9 +183,11 @@ export const projects: Project[] = [
     ],
     link: "https://github.com/jhnrdv0/stayvia-cisco-lab",
     activeLink: "https://stayvia-gpcfacc3afdpcnhc.malaysiawest-01.azurewebsites.net/",
+    logo: "hotel",
     viz: "roles",
   },
   {
+    id: "wms",
     kind: "Business tool · 2026",
     name: "Warranty Monitoring System with Forecasting.",
     summary:
@@ -191,27 +199,30 @@ export const projects: Project[] = [
     ],
     link: "https://github.com/jhnrdv0/wms-with-forecasting",
     activeLink: "https://wmsys.up.railway.app/",
+    logo: "warranty",
     viz: "chart",
   },
   {
-    kind: "Front end · 2026",
-    name: "Trendora.",
+    id: "eco",
+    kind: "Browser game · 2025",
+    name: "EcoQuest: Save the Planet.",
     summary:
-      "An online shop front end with a landing page, a filterable product grid, and product detail pages, written in plain HTML, CSS, and JavaScript.",
-    tags: ["HTML", "CSS", "JavaScript"],
+      "A browser-based environmental learning game with four interactive challenges: waste segregation, residual waste identification, a carbon budget, and a solar panel catcher.",
+    tags: ["HTML", "CSS", "JavaScript", "Tailwind CSS", "npm"],
     contribution: [
-      "My contribution: built the product grid from mock data, the category and price filters, and detail pages that load from the query string.",
-      "Split the interface into reusable JavaScript components.",
+      "My contribution: built the landing page with category and level selection, the four game pages, and the UI styling.",
+      "Four levels per game, with completed levels saved in the browser's localStorage, plus touch and keyboard controls.",
     ],
-    link: "https://github.com/jhnrdv0/trendora",
-    activeLink: "https://trendora.wmsys.online/",
-    viz: "shop",
+    link: "https://github.com/jhnrdv0/EcoQuest",
+    activeLink: "https://eco-quest-psi.vercel.app/",
+    logo: "leaf",
+    viz: "game",
   },
 ];
 
 export const background = [
   { label: "Education", bold: "Bachelor of Science in Information Technology.", text: " University of Cebu Lapu-Lapu and Mandaue. Expected graduation: 2029." },
-  { label: "Experience", bold: "Academic projects, 2026.", text: " Built QuickCart, StayVia, a warranty monitoring system, and Trendora, working with REST APIs, SQL databases, authentication, and cloud deployment. Now improving my Docker, CI/CD, and cloud skills." },
+  { label: "Experience", bold: "Academic projects, 2026.", text: " Built QuickCart, StayVia, a warranty monitoring system, and EcoQuest, working with REST APIs, SQL databases, authentication, and cloud deployment. Now improving my Docker, CI/CD, and cloud skills." },
   { label: "Achievements and activities", bold: "99 LeetCode problems solved,", text: " mostly in Java and C#, to practice coding and problem solving.", link: { href: profile.leetcode, text: "View profile ↗" } },
-  { label: "Applied skills", bold: "MVC, Layered architecture, debugging, rate-limmiting, API Versioning, scalability, and data structures and algorithms,", text: " used across my academic projects." },
+  { label: "Applied skills", bold: "MVC, Layered architecture, debugging, rate-limiting, API Versioning, scalability, and data structures and algorithms,", text: " used across my academic projects." },
 ];

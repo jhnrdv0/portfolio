@@ -29,10 +29,10 @@ export function Footer() {
           <a className={link} href="#background">Education</a>
         </Col>
         <Col title="Projects">
-          <a className={link} href="#projects">QuickCart</a>
-          <a className={link} href="#projects">StayVia</a>
-          <a className={link} href="#projects">Warranty Monitoring</a>
-          <a className={link} href="#projects">Trendora</a>
+          <a className={link} href="#qc">QuickCart</a>
+          <a className={link} href="#stayvia">StayVia</a>
+          <a className={link} href="#wms">Warranty Monitoring</a>
+          <a className={link} href="#eco">EcoQuest</a>
         </Col>
         <Col title="Profiles">
           <a className={link} href={profile.github} target="_blank" rel="noopener">GitHub</a>

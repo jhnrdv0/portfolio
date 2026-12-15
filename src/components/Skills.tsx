@@ -9,7 +9,13 @@ function TileView({ tile }: { tile: Tile }) {
         <span className="absolute -top-0.5 right-[calc(50%-26px)] size-1.75 rounded-full bg-accent ring-2 ring-bg" aria-label="Currently exploring" />
       )}
       <span className="grid size-10 place-items-center text-tile">
-        {tile.icon ? (
+        {tile.image ? (
+          <img
+            src={tile.image}
+            alt={tile.label}
+            className="size-8.5 object-contain"
+          />
+        ) : tile.icon ? (
           <Icon name={tile.icon} className="size-8.5" />
         ) : (
           <span

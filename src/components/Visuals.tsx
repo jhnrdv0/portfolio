@@ -82,23 +82,30 @@ function Chart() {
   );
 }
 
-function Shop() {
+const levels = [
+  { t: "Waste Segregation", s: "Bio, recycle, residual", on: true },
+  { t: "Residual Waste", s: "Find items, 3 lives", on: true },
+  { t: "Carbon Budget", s: "Stay under the CO₂ cap", on: false },
+  { t: "Solar Catcher", s: "Charge before sunset", on: false },
+];
+
+function Game() {
   return (
-    <div className={cx(card, "p-3")} aria-label="Trendora layout">
-      <div className="mb-2.5 flex gap-1.5">
-        {["Category", "Price"].map((c) => (
-          <span key={c} className="h-5 rounded-full border border-line px-2.5 font-mono text-[10px] font-medium leading-4.5 text-muted">
-            {c}
-          </span>
-        ))}
+    <div className={cx(card, "p-3")} aria-label="EcoQuest challenge selection">
+      <div className="mb-2.5 flex items-center justify-between text-[12.5px]">
+        <span>Choose a challenge</span>
+        <span className="font-mono text-[11px] uppercase tracking-[.08em] text-muted">4 levels each</span>
       </div>
-      <div className="grid grid-cols-3 gap-2">
-        {[0, 1, 2].map((n) => (
-          <div key={n} className="rounded-md border border-line p-1.5">
-            <div className="relative h-13.5 overflow-hidden rounded bg-soft after:absolute after:left-[30%] after:top-[22%] after:h-[56%] after:w-[40%] after:rounded-[50%_50%_8px_8px] after:bg-line after:content-['']" />
-            <div className="mt-1.75 h-1.25 rounded-[3px] bg-line" />
-            <div className="mt-1.75 h-1.25 w-[55%] rounded-[3px] bg-line" />
-            <div className="mt-1.75 h-3.5 w-[42%] rounded bg-fg opacity-85" />
+      <div className="grid grid-cols-2 gap-2">
+        {levels.map((l) => (
+          <div key={l.t} className={cx("rounded-md border border-line p-2.5", !l.on && "opacity-60")}>
+            <div className="text-[12px] font-medium leading-tight">{l.t}</div>
+            <div className="mt-1 text-[11px] leading-tight text-muted">{l.s}</div>
+            <div className="mt-2.5 flex gap-1">
+              {[0, 1, 2, 3].map((n) => (
+                <span key={n} className={cx("h-1.5 flex-1 rounded-full", l.on && n < 2 ? "bg-ok" : "bg-line")} />
+              ))}
+            </div>
           </div>
         ))}
       </div>
@@ -110,7 +117,7 @@ const map: Record<VizKind, () => ReactElement> = {
   stack: StackMenu,
   roles: Roles,
   chart: Chart,
-  shop: Shop,
+  game: Game
 };
 
 export function Visual({ kind }: { kind: VizKind }) {
